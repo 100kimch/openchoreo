@@ -133,9 +133,6 @@ spec:
             value: "${'openriti.dev/release-line' in metadata.labels ? 'v1-' + metadata.labels['openriti.dev/release-line'] : 'v1'}"
           - name: git-secret
             value: ${metadata.workflowRunName}-git-secret
-          # Registry that publish-image pushes the built image to. Set by the
-          # platform engineer here, not in the developer-facing parameters.
-          # publish-image-k3d.yaml ignores it and uses the local k3d registry.
           - name: registry-endpoint
             value: ttl.sh/openriti-builds
           - name: registry-push-secret
